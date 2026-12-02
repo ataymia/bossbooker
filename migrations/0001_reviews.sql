@@ -1,3 +1,0 @@
-CREATE TABLE IF NOT EXISTS reviews (id TEXT PRIMARY KEY,name TEXT NOT NULL,email TEXT NOT NULL,business TEXT NOT NULL DEFAULT '',rating INTEGER NOT NULL CHECK(rating BETWEEN 1 AND 5),service TEXT NOT NULL,review TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','published','withheld')),created_at TEXT NOT NULL,published_at TEXT);
-CREATE INDEX IF NOT EXISTS review_public ON reviews(status,published_at);
-CREATE TABLE IF NOT EXISTS review_limits(bucket TEXT PRIMARY KEY,hour INTEGER NOT NULL,hits INTEGER NOT NULL);
