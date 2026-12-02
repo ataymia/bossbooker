@@ -7,3 +7,27 @@ html{--art-pink:#a21278;--art-violet:#6032bd;--art-cyan:#006b86;--art-grad:linea
 @media(max-width:1050px){.hero{min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,.85fr)}.hero h1{font-size:clamp(3rem,6vw,5.4rem)}.core{font-size:clamp(6rem,15vw,11rem)}.sat{font-size:.74rem;padding:9px 10px}}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);gap:20px;padding:46px 0 36px}.hero h1{font-size:clamp(2.75rem,10vw,4.7rem);max-width:15ch}.hero-art{width:min(100%,440px);justify-self:center;aspect-ratio:1.12}.core{font-size:clamp(7rem,31vw,12rem)}.sat{font-size:.72rem}.hero-copy{width:100%}.hero .actions{gap:10px}.hero .actions a{min-width:0}.hero-question{padding-right:.08em}.faq-group{margin-bottom:30px}}
 @media(max-width:350px){.hero h1{font-size:2.65rem}.sat{padding:7px 8px;gap:5px;font-size:.64rem}.hero .actions a{width:100%}}
+
+/* Approved signature logos and transparent orbital art. Browser and manual theme use the same selector contract. */
+.signature-mark{display:grid;place-items:center;width:120px;max-width:100%;padding:0;background:none;color:inherit;filter:none;letter-spacing:normal;line-height:1;transition:transform .25s ease;transform-origin:center}
+.signature-mark img{display:block;grid-area:1/1;width:100%;height:auto;object-fit:contain}
+.signature-mark .signature-light{display:none}
+html[data-theme=light] .signature-mark .signature-dark{display:none}
+html[data-theme=light] .signature-mark .signature-light{display:block}
+@media(prefers-color-scheme:light){html:not([data-theme]) .signature-mark .signature-dark{display:none}html:not([data-theme]) .signature-mark .signature-light{display:block}}
+.brand:hover .signature-mark,.brand:focus-visible .signature-mark{transform:scale(1.08) rotate(-4deg)}
+.footer-grid .signature-mark{width:145px}
+.hero-art.signature-atom{aspect-ratio:1;min-width:0;width:100%;height:auto;position:relative;isolation:isolate;overflow:visible;display:grid;place-items:center;background:none}
+.hero-art.signature-atom::before{display:none}
+.atom-image{width:100%;height:auto;max-width:100%;object-fit:contain;display:block;pointer-events:none;grid-area:1/1;transition:transform .35s ease}
+.signature-atom:hover .atom-image{transform:scale(1.015)}
+.signature-atom .sat{z-index:2;min-height:42px;max-width:44%;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:0 6px 20px #09061433;gap:7px;padding:10px 12px;white-space:nowrap}
+.signature-atom .sat:hover,.signature-atom .sat:focus-visible{border-color:var(--pink);transform:translateY(-4px) scale(1.035)}
+.signature-atom .sat0{top:9%;left:1%}
+.signature-atom .sat1{top:9%;right:1%}
+.signature-atom .sat2{bottom:9%;left:1%}
+.signature-atom .sat3{bottom:9%;right:1%}
+@media(max-width:1050px){.signature-mark{width:105px}.signature-atom .sat{font-size:.74rem;min-height:40px;padding:8px 10px}}
+@media(max-width:760px){.signature-mark{width:92px}.footer-grid .signature-mark{width:130px}.hero-art.signature-atom{width:min(100%,440px);justify-self:center}.signature-atom .sat{font-size:.69rem;padding:8px 9px}.signature-atom .sat0,.signature-atom .sat1{top:7%}.signature-atom .sat2,.signature-atom .sat3{bottom:7%}}
+@media(max-width:350px){.signature-mark{width:80px}.signature-atom .sat{font-size:.65rem;padding:7px 8px}}
+@media(prefers-reduced-motion:reduce){.signature-mark,.atom-image,.signature-atom .sat{transition:none!important}.brand:hover .signature-mark,.brand:focus-visible .signature-mark,.signature-atom:hover .atom-image,.signature-atom .sat:hover,.signature-atom .sat:focus-visible{transform:none!important}}
