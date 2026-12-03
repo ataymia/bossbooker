@@ -31,3 +31,60 @@ html[data-theme=light] .signature-mark .signature-light{display:block}
 @media(max-width:760px){.signature-mark{width:92px}.footer-grid .signature-mark{width:130px}.hero-art.signature-atom{width:min(100%,440px);justify-self:center}.signature-atom .sat{font-size:.69rem;padding:8px 9px}.signature-atom .sat0,.signature-atom .sat1{top:7%}.signature-atom .sat2,.signature-atom .sat3{bottom:7%}}
 @media(max-width:350px){.signature-mark{width:80px}.signature-atom .sat{font-size:.65rem;padding:7px 8px}}
 @media(prefers-reduced-motion:reduce){.signature-mark,.atom-image,.signature-atom .sat{transition:none!important}.brand:hover .signature-mark,.brand:focus-visible .signature-mark,.signature-atom:hover .atom-image,.signature-atom .sat:hover,.signature-atom .sat:focus-visible{transform:none!important}}
+
+/* The four B's: shared, contrast-safe brand colors in both themes. */
+html{--book:#f78bd1;--build:#6ee4f5;--brand:#bba3ff;--better:#93b4ff}
+html[data-theme=light]{--book:#a21278;--build:#006b86;--brand:#6032bd;--better:#2656b5}
+@media(prefers-color-scheme:light){html:not([data-theme]){--book:#a21278;--build:#006b86;--brand:#6032bd;--better:#2656b5}}
+.p0,.name-book{--pc:var(--book);--art-pillar:var(--book)}
+.p2,.name-build{--pc:var(--build);--art-pillar:var(--build)}
+.p1,.name-brand{--pc:var(--brand);--art-pillar:var(--brand)}
+.p3,.name-better{--pc:var(--better);--art-pillar:var(--better)}
+.pillar.p0,.pillar.p1,.pillar.p2,.pillar.p3{--art-pillar:var(--pc)}
+.pillar .letter,.pillar .letter span,.pillar h3,.pillar .arrow,.service-index>.pillar-name,.service .service-details summary,.service .service-details li::marker,.inline-pillar{color:var(--pc)}
+.pillar .letter{filter:none}
+.pillar h3{font-weight:850}
+.service-index>.pillar-name{display:block;background:none;-webkit-text-fill-color:currentColor;font-size:clamp(2.8rem,5.8vw,5.2rem);letter-spacing:-.055em;font-weight:900;line-height:1.15;overflow-wrap:normal}
+.service{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);border-top:1px solid var(--line)}
+.service-index{min-width:0;align-self:start;border-inline-start:3px solid var(--pc);padding-inline-start:14px}
+.service .primary{border-color:var(--pc)}
+.inline-pillar{font-weight:750}
+#review-service option[value=BOOK]{color:var(--book)}
+#review-service option[value=BUILD]{color:var(--build)}
+#review-service option[value=BRAND]{color:var(--brand)}
+#review-service option[value=BETTER]{color:var(--better)}
+#review-service:has(option[value=BOOK]:checked){color:var(--book)}
+#review-service:has(option[value=BUILD]:checked){color:var(--build)}
+#review-service:has(option[value=BRAND]:checked){color:var(--brand)}
+#review-service:has(option[value=BETTER]:checked){color:var(--better)}
+/* Keep the final two words together. Solid, fully painted glyphs avoid
+   WebKit's background-clip/text edge clipping on the question mark. */
+.hero h1{line-height:1.13;letter-spacing:-.045em;overflow:visible;max-width:100%;font-size:clamp(2.75rem,5.7vw,6rem)}
+.hero-lastline{display:block;white-space:nowrap;max-width:100%;letter-spacing:-.045em}
+.hero-question{display:inline;white-space:nowrap;background:none!important;background-clip:border-box;-webkit-background-clip:border-box;-webkit-text-fill-color:currentColor;color:var(--book);filter:none;padding:0 .08em 0 .015em;letter-spacing:0;line-height:inherit}
+.hero-question .question-mark{color:var(--build);-webkit-text-fill-color:currentColor;letter-spacing:0}
+/* Orbital anchors are normalized against the actual square artwork.
+   Existing glowing nodes: left (11.2%,46.8%), upper right (76.2%,22%),
+   lower center (51.7%,78.3%). Fourth node is on the rightmost orbit arc. */
+.hero-art.signature-atom{aspect-ratio:1;container-type:inline-size;overflow:visible}
+.signature-atom:hover .atom-image{transform:none}
+.signature-atom .atom-image{aspect-ratio:1;object-fit:contain;transform:none}
+.signature-atom .sat{position:absolute;top:var(--orbit-y);left:var(--orbit-x);right:auto;bottom:auto;width:44px;height:44px;min-height:44px;max-width:none;display:block;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;color:var(--pc);transform:translate(-50%,-50%);white-space:nowrap;transition:none;z-index:3}
+.signature-atom .sat0{--orbit-x:11.2%;--orbit-y:46.8%}
+.signature-atom .sat1{--orbit-x:76.2%;--orbit-y:22%}
+.signature-atom .sat2{--orbit-x:90.4%;--orbit-y:58.8%}
+.signature-atom .sat3{--orbit-x:51.7%;--orbit-y:78.3%}
+.signature-atom .sat::before{content:"";position:absolute;top:50%;left:50%;width:11px;height:11px;transform:translate(-50%,-50%);border:1px solid #ffffffc0;border-radius:50%;background:var(--pc);box-shadow:0 0 7px var(--pc),0 0 15px var(--pc);pointer-events:none}
+.signature-atom .sat::after{content:"";position:absolute;left:50%;height:8px;width:1px;background:var(--pc);opacity:.8;bottom:calc(50% + 5px);pointer-events:none}
+.signature-atom .orbit-label{position:absolute;bottom:calc(50% + 12px);left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:5px;min-height:34px;padding:5px 10px;border:1px solid var(--pc);border-radius:6px;background:var(--surface);box-shadow:0 4px 14px #09061426;color:var(--pc);font-size:clamp(.69rem,2.8cqi,.84rem);font-weight:850;letter-spacing:.055em;line-height:1.2;transition:box-shadow .2s,background-color .2s;white-space:nowrap}
+.signature-atom .sat0 .orbit-label{left:3px;transform:none}
+.signature-atom .sat2 .orbit-label{left:auto;right:3px;transform:none}
+.signature-atom .sat3 .orbit-label{bottom:auto;top:calc(50% + 12px)}
+.signature-atom .sat3::after{bottom:auto;top:calc(50% + 5px)}
+.signature-atom .sat:hover,.signature-atom .sat:focus-visible{transform:translate(-50%,-50%);background:none;box-shadow:none}
+.signature-atom .sat:hover .orbit-label,.signature-atom .sat:focus-visible .orbit-label{box-shadow:0 0 16px var(--pc);background:var(--surface2)}
+.signature-atom .sat:focus-visible{outline:2px solid var(--pc);outline-offset:1px}
+@media(max-width:1050px){.hero h1{font-size:clamp(2.75rem,5.7vw,5.3rem)}}
+@media(max-width:760px){.hero h1{max-width:100%;font-size:clamp(2.5rem,9.6vw,4.5rem)}.service{grid-template-columns:minmax(0,1fr)}.signature-atom .orbit-label{padding:5px 8px}}
+@media(max-width:350px){.hero h1{font-size:clamp(2rem,12vw,2.5rem)}.signature-atom .orbit-label{font-size:.65rem;padding:4px 7px}}
+@media(prefers-reduced-motion:reduce){.signature-atom .sat:hover,.signature-atom .sat:focus-visible{transform:translate(-50%,-50%)}.signature-atom .orbit-label{transition:none}}
